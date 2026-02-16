@@ -24,6 +24,9 @@ urlpatterns = [
     path('create/', views.create_view),
     path('delete/<id>',views.Delete_view, name='delete'),
     path('update/<id>',views.update_view, name='update'),
+    path('about/', views.about_view, name='about'),
+    path('courses/', views.course_view, name='course'),
+    path('contact/', views.contact, name='contact'),
     
     
 ]

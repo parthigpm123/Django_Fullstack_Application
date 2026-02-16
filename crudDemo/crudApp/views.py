@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from crudApp.models import Student
 from crudApp.forms import StudentForm
+from .models import Contact
+from django.core.mail import send_mail
 
 # Create your views here.
 
@@ -33,6 +35,66 @@ def update_view(request, id):
                   form.save()  
                   return redirect('/student')      
       return render(request, 'crudApp/update.html', {'student': student})
+
+def about_view(request):
+      return render(request, 'crudApp/about.html')
+
+def course_view(request):
+      return render(request, 'crudApp/course.html')
+
+'''
+def contact(request):
+    if request.method == "POST":
+        name = request.POST.get("name")
+        email = request.POST.get("email")
+        message = request.POST.get("message")
+
+        Contact.objects.create(
+            name=name,
+            email=email,
+            message=message
+        )
+
+        return render(request, "crudApp/contact.html", {
+            "success": True
+        })
+
+    return render(request, "crudApp/contact.html")
+'''
+
+def contact(request):
+    if request.method == "POST":
+        name = request.POST.get("name")
+        email = request.POST.get("email")
+        message = request.POST.get("message")
+
+        # Save to database
+        Contact.objects.create(
+            name=name,
+            email=email,
+            message=message
+        )
+
+        # Send email notification
+        send_mail(
+            subject=f"New Contact Message from {name}",
+            message=f"""
+Name: {name}
+Email: {email}
+
+Message:
+{message}
+            """,
+            from_email=None,
+            recipient_list=["midnightcoder7@gmail.com"],
+            fail_silently=False,
+        )
+
+        return redirect("contact")
+
+    return render(request, "crudApp/contact.html")
+
+
 
 
       

@@ -1,0 +1,105 @@
+{% extends 'crudApp/base.html' %}
+
+{% block content %}
+
+<h1 style="text-align:center; color:#6c5ce7;">🙋‍♂️ About Me</h1>
+
+<div class="about-card">
+
+    <p class="intro">
+        Hello! I'm <strong>Parthiban</strong>, a passionate 
+        <span>Full Stack Web Developer</span> who loves building clean,
+        functional, and visually appealing web applications.
+    </p>
+
+    <div class="section">
+        <h2>🚀 What I Do</h2>
+        <ul>
+            <li>Develop full-stack web applications using <b>Python & Django</b></li>
+            <li>Create responsive and colorful UI using <b>HTML & CSS</b></li>
+            <li>Build CRUD systems with secure database integration</li>
+            <li>Deploy applications on <b>Linux & AWS EC2</b></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🛠 Skills</h2>
+        <div class="skills">
+            <span>Python</span>
+            <span>Django</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>SQL</span>
+            <span>Git</span>
+            <span>Linux</span>
+            <span>AWS EC2</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎯 Career Goal</h2>
+        <p>
+            My goal is to grow as a professional software developer,
+            contribute to real-world projects, and continuously improve
+            my technical and problem-solving skills.
+        </p>
+    </div>
+
+</div>
+
+<style>
+.about-card {
+    max-width: 800px;
+    margin: 30px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.intro {
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.intro span {
+    color: #6c5ce7;
+    font-weight: bold;
+}
+
+.section {
+    margin-top: 30px;
+}
+
+.section h2 {
+    color: #fd9644;
+    margin-bottom: 10px;
+}
+
+.section ul {
+    padding-left: 20px;
+}
+
+.section ul li {
+    margin-bottom: 8px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills span {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+</style>
+
+{% endblock %}

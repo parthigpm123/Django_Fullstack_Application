@@ -1,0 +1,104 @@
+{% extends 'crudApp/base.html' %}
+
+{% block content %}
+
+<h1 style="text-align:center; color:#6c5ce7;">📚 Courses</h1>
+
+<p style="text-align:center; font-size:17px; margin-bottom:30px;">
+    Courses I have learned and currently exploring to become a better Full Stack Developer 🚀
+</p>
+
+<div class="courses-container">
+
+    <div class="course-card">
+        <h2>🐍 Python Programming</h2>
+        <p>
+            Core Python concepts, OOP, file handling, modules, and real-world problem solving.
+        </p>
+        <span>Beginner → Advanced</span>
+    </div>
+
+    <div class="course-card">
+        <h2>🌐 Django Web Development</h2>
+        <p>
+            Django framework, CRUD applications, templates, forms, authentication, and deployment.
+        </p>
+        <span>Hands-on Projects</span>
+    </div>
+
+    <div class="course-card">
+        <h2>🎨 Frontend Development</h2>
+        <p>
+            HTML5, CSS3, responsive design, UI styling, and basic JavaScript.
+        </p>
+        <span>Responsive UI</span>
+    </div>
+
+    <div class="course-card">
+        <h2>🗄 Database & SQL</h2>
+        <p>
+            SQLite & PostgreSQL, database design, queries, and integration with Django.
+        </p>
+        <span>Backend Essentials</span>
+    </div>
+
+    <div class="course-card">
+        <h2>☁️ Linux & AWS</h2>
+        <p>
+            Linux commands, server setup, and deploying Django apps on AWS EC2.
+        </p>
+        <span>Deployment</span>
+    </div>
+
+    <div class="course-card">
+        <h2>🔧 Git & GitHub</h2>
+        <p>
+            Version control, repositories, branching, and collaboration using GitHub.
+        </p>
+        <span>Developer Workflow</span>
+    </div>
+
+</div>
+
+<style>
+.courses-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.course-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    transition: transform 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+}
+
+.course-card h2 {
+    color: #fd9644;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.course-card span {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 12px;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+</style>
+
+{% endblock %}

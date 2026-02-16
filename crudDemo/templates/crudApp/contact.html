@@ -1,0 +1,104 @@
+{% extends 'crudApp/base.html' %}
+
+{% block content %}
+
+<h1 style="text-align:center; color:#6c5ce7;">📬 Contact Me</h1>
+
+<div class="contact-card">
+
+    <p class="intro">
+        Have a question, project idea, or opportunity?  
+        Feel free to reach out — I’d love to connect! 😊
+    </p>
+    {% if success %}
+<p style="color:green; text-align:center;">
+    ✅ Message sent successfully!
+</p>
+{% endif %}
+
+
+    <form method="POST" action="{% url 'contact' %}" class="contact-form">
+        {% csrf_token %}
+
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Your Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Message</label>
+        <textarea name="message" rows="4" placeholder="Type your message here..." required></textarea>
+
+        <div style="text-align:center;">
+            <button type="submit" class="btn send">📨 Send Message</button>
+        </div>
+    </form>
+
+    <div class="contact-info">
+        <p><strong>Email:</strong> yourname@email.com</p>
+        <p><strong>Location:</strong> India 🇮🇳</p>
+        <p><strong>LinkedIn:</strong> linkedin.com/in/yourprofile</p>
+    </div>
+
+</div>
+
+<style>
+.contact-card {
+    max-width: 700px;
+    margin: 30px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.intro {
+    text-align: center;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.contact-form label {
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #6c5ce7;
+    box-shadow: 0 0 6px rgba(108,92,231,0.5);
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.send {
+    background: linear-gradient(to right, #00b894, #55efc4);
+}
+
+.contact-info {
+    margin-top: 30px;
+    text-align: center;
+    color: #555;
+}
+
+</style>
+
+{% endblock %}
