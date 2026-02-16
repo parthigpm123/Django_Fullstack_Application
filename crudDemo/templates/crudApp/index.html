@@ -1,0 +1,91 @@
+{% extends 'crudApp/base.html' %}
+
+{% block content %}
+
+<h1 style="color:#6c5ce7; text-align:center;">🎓 Student Details</h1>
+
+<table class="student-table">
+    <thead>
+        <tr>
+            <th>Student No</th>
+            <th>Student Name</th>
+            <th>Student Class</th>
+            <th>Student Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for st in student %}
+        <tr>
+            <td>{{ st.sno }}</td>
+            <td>{{ st.sname }}</td>
+            <td>{{ st.sclass }}</td>
+            <td>{{ st.saddress }}</td>
+            <td>
+                <a class="btn update" href="/update/{{ st.id }}">Update</a>
+                
+                <a class="btn delete" href="/delete/{{ st.id }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+
+<a href="/create" class="btn add">➕ Add New Student</a>
+
+<!-- Page specific styles -->
+<style>
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.student-table th {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.student-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.student-table tr:hover {
+    background: #f1f2f6;
+}
+
+.btn {
+    padding: 6px 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+}
+
+.update {
+    background: #0984e3;
+}
+
+.delete {
+    background: #d63031;
+}
+
+.add {
+    background: #00b894;
+    padding: 10px 18px;
+    display: inline-block;
+    margin-top: 10px;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'crudApp/base.html' %}
+
+{% block content %}
+
+<h1 style="color:#fd9644; text-align:center;">✏️ Update Student Details</h1>
+
+<form method="POST" class="student-form">
+    {% csrf_token %}
+
+    <label>Student Roll No</label>
+    <input type="text" name="sno" value="{{ student.sno }}" required>
+
+    <label>Student Name</label>
+    <input type="text" name="sname" value="{{ student.sname }}" required>
+
+    <label>Student Class</label>
+    <input type="text" name="sclass" value="{{ student.sclass }}" required>
+
+    <label>Student Address</label>
+    <input type="text" name="saddress" value="{{ student.saddress }}" required>
+
+    <div style="text-align:center; margin-top:20px;">
+        <button type="submit" class="btn update">✅ Update Student</button>
+        <a href="/student/" class="btn cancel">❌ Cancel</a>
+    </div>
+</form>
+
+<style>
+.student-form {
+    max-width: 520px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.student-form label {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.student-form input {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.student-form input:focus {
+    outline: none;
+    border-color: #fd9644;
+    box-shadow: 0 0 6px rgba(253,150,68,0.6);
+}
+
+.btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.update {
+    background: linear-gradient(to right, #fd9644, #fa8231);
+}
+
+.cancel {
+    background: #eb3b5a;
+    margin-left: 10px;
+}
+</style>
+
+{% endblock %}
